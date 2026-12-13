@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import starlightThemeRapide from 'starlight-theme-rapide'
 import starlightImageZoom from 'starlight-image-zoom'
@@ -18,6 +19,9 @@ export default defineConfig({
 	outDir,
 	trailingSlash: "never",
 	integrations: [
+		// Starlight adds this integration itself unless it is listed. Listed here to leave the start page out:
+		// korzh.com redirects /localizer/docs to the overview page.
+		sitemap({ filter: (page) => page.replace(/\/$/, '') !== `${site}/${base}` }),
 		starlight({
 			title: 'Localizer',
 			logo: {

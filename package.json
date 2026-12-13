@@ -12,6 +12,7 @@
     "generate:indexes": "node tools/add-indexes.js ./src/content/docs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
     "@astrojs/starlight": "^0.34.3",
     "@olton/spider": "^0.2.0",
     "@olton/terminal": "^0.6.0",
